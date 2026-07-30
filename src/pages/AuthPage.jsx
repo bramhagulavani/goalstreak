@@ -85,7 +85,7 @@ export default function AuthPage({ onLoginSuccess }) {
   }
 
   const speechMessage = isSuccessState
-    ? "Awesome! Let's crush it! 🎉"
+    ? "Awesome! Thumbs up! 🎉"
     : hasShakeError
     ? "Oops! Let's check those details..."
     : isPasswordFocused
@@ -99,10 +99,16 @@ export default function AuthPage({ onLoginSuccess }) {
     : "Hey there! Let's crush some goals today!";
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden animated-mesh-bg">
-      {/* Soft Pastel Background Ambient Glow Blobs */}
-      <div className="absolute top-10 left-10 w-80 h-80 bg-pink-300/35 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-300/35 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.25 }}
+      className="relative min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden animated-mesh-bg"
+    >
+      {/* Soft Pastel Ambient Glow Blobs */}
+      <div className="absolute top-10 left-10 w-80 h-80 bg-pink-300/30 rounded-full blur-3xl animate-float" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
 
       <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Side Hero & Mascot Kai (5 Cols) */}
@@ -115,9 +121,9 @@ export default function AuthPage({ onLoginSuccess }) {
             hasError={hasShakeError}
             isSuccess={isSuccessState}
             speechText={speechMessage}
-            color={profile?.mascot_color || 'purple'}
+            color={profile?.mascot_color || 'teal'}
             hairColor={profile?.mascot_hair_color || 'dark'}
-            accessory={profile?.mascot_accessory || 'glasses'}
+            accessory={profile?.mascot_accessory || 'none'}
             size="xl"
           />
 
@@ -300,6 +306,6 @@ export default function AuthPage({ onLoginSuccess }) {
           </div>
         </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }

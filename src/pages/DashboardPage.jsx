@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Target, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import ProgressTracker from '../components/dashboard/ProgressTracker';
@@ -47,7 +47,13 @@ export default function DashboardPage() {
   const displayName = profile?.display_name || user?.user_metadata?.display_name || 'Streak Crusher';
 
   return (
-    <div className="min-h-screen pb-16 pt-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col gap-8">
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.25 }}
+      className="min-h-screen pb-16 pt-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col gap-8"
+    >
       {/* Hero Welcome Header with Kai Mascot */}
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/90 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
         <div className="flex flex-col gap-2 text-center md:text-left z-10">
@@ -61,7 +67,7 @@ export default function DashboardPage() {
             Welcome back, <span className="bg-gradient-to-r from-purple-700 via-pink-600 to-amber-600 bg-clip-text text-transparent">{displayName}</span>! 👋
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-lg">
-            Track your daily habits, build unbroken streaks, and watch your monthly contribution grid glow!
+            Track your daily habits, build unbroken streaks, and watch your monthly progress glow!
           </p>
 
           {/* Primary Action Button */}
@@ -81,16 +87,16 @@ export default function DashboardPage() {
         {/* Mascot Avatar Header */}
         <div className="shrink-0 z-10">
           <GoalMascot
-            color={profile?.mascot_color || 'purple'}
+            color={profile?.mascot_color || 'teal'}
             hairColor={profile?.mascot_hair_color || 'dark'}
-            accessory={profile?.mascot_accessory || 'glasses'}
+            accessory={profile?.mascot_accessory || 'none'}
             speechText="Let's crush today's goals!"
             size="md"
           />
         </div>
       </div>
 
-      {/* Progress Tracker Section */}
+      {/* Circular Progress Tracker Section */}
       <ProgressTracker goals={goals} checkins={checkins} />
 
       {/* Suggested Habits Carousel / Panel */}
@@ -128,7 +134,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Vertical List of Goal Cards */}
+      {/* Vertical List of Goal Cards with Stagger Entrance */}
       {filteredGoals.length === 0 ? (
         <motion.div
           initial={{ opacity: 0 }}
@@ -151,7 +157,20 @@ export default function DashboardPage() {
           </button>
         </motion.div>
       ) : (
-        <div className="flex flex-col gap-6">
+        <motion.div
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: { opacity: 0 },
+            show: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.08,
+              },
+            },
+          }}
+          className="flex flex-col gap-4"
+        >
           {filteredGoals.map((goal) => (
             <GoalCard
               key={goal.id}
@@ -164,7 +183,7 @@ export default function DashboardPage() {
               }}
             />
           ))}
-        </div>
+        </motion.div>
       )}
 
       {/* Create Goal Modal */}
@@ -176,6 +195,6 @@ export default function DashboardPage() {
 
       {/* Toast Notification */}
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
-    </div>
+    </motion.div>
   );
 }

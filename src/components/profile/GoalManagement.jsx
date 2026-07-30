@@ -36,37 +36,37 @@ export default function GoalManagement({ goals = [], onUpdateGoal, onDeleteGoal 
   const categories = ['Health', 'Learning', 'Productivity', 'Mindfulness', 'Custom'];
 
   return (
-    <div className="glass-card rounded-3xl p-6 border border-white/10 shadow-xl flex flex-col gap-5">
+    <div className="glass-card rounded-3xl p-6 border border-white/80 shadow-xl flex flex-col gap-5">
       <div className="flex items-center gap-2">
-        <Target className="w-5 h-5 text-purple-400" />
-        <h3 className="text-base font-bold text-white">Active Habit Goals ({goals.length})</h3>
+        <Target className="w-5 h-5 text-purple-600" />
+        <h3 className="text-base font-bold text-slate-900">Active Habit Goals ({goals.length})</h3>
       </div>
 
       {goals.length === 0 ? (
-        <p className="text-xs text-slate-400">No active goals yet. Add one from the Dashboard!</p>
+        <p className="text-xs text-slate-500 font-medium">No active goals yet. Add one from the Dashboard!</p>
       ) : (
         <div className="space-y-3">
           {goals.map((goal) => (
             <div
               key={goal.id}
-              className="flex items-center justify-between p-4 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-purple-500/30 transition-all"
+              className="flex items-center justify-between p-4 rounded-2xl bg-white/80 border border-slate-200/80 hover:border-purple-300 transition-all shadow-xs"
             >
               <div className="flex flex-col">
-                <span className="text-sm font-bold text-white">{goal.title}</span>
-                <span className="text-xs text-purple-400/80 font-medium">{goal.category}</span>
+                <span className="text-sm font-bold text-slate-900">{goal.title}</span>
+                <span className="text-xs text-purple-700 font-bold">{goal.category}</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => startEdit(goal)}
-                  className="p-2 rounded-xl bg-slate-800 hover:bg-purple-950/60 text-slate-300 hover:text-purple-300 transition-colors"
+                  className="p-2 rounded-xl bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-purple-900 transition-colors"
                   title="Edit Goal"
                 >
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setDeletingGoal(goal)}
-                  className="p-2 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-slate-300 hover:text-rose-400 transition-colors"
+                  className="p-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 transition-colors"
                   title="Delete Goal"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -86,43 +86,43 @@ export default function GoalManagement({ goals = [], onUpdateGoal, onDeleteGoal 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setEditingGoal(null)}
-              className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
+              className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
             />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md bg-slate-900 border border-purple-500/30 rounded-3xl p-6 shadow-2xl z-10 glass-card"
+              className="relative w-full max-w-md bg-white border border-purple-100 rounded-3xl p-6 shadow-2xl z-10 glass-card"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-white">Edit Goal</h3>
-                <button onClick={() => setEditingGoal(null)} className="text-slate-400 hover:text-white">
+                <h3 className="text-lg font-bold text-slate-900">Edit Goal</h3>
+                <button onClick={() => setEditingGoal(null)} className="text-slate-400 hover:text-slate-700">
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               <form onSubmit={handleSaveEdit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">Title</label>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Title</label>
                   <input
                     type="text"
                     required
                     value={editTitle}
                     onChange={(e) => setEditTitle(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl glass-input text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-2xl glass-input text-slate-900 text-sm font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">Category</label>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Category</label>
                   <select
                     value={editCategory}
                     onChange={(e) => setEditCategory(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl glass-input text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-2xl glass-input text-slate-900 text-sm font-medium"
                   >
                     {categories.map((cat) => (
-                      <option key={cat} value={cat} className="bg-slate-900 text-white">
+                      <option key={cat} value={cat} className="bg-white text-slate-900">
                         {cat}
                       </option>
                     ))}
@@ -133,7 +133,7 @@ export default function GoalManagement({ goals = [], onUpdateGoal, onDeleteGoal 
                   <button
                     type="button"
                     onClick={() => setEditingGoal(null)}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900"
                   >
                     Cancel
                   </button>
@@ -159,34 +159,34 @@ export default function GoalManagement({ goals = [], onUpdateGoal, onDeleteGoal 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDeletingGoal(null)}
-              className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
+              className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
             />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-sm bg-slate-900 border border-rose-500/30 rounded-3xl p-6 shadow-2xl z-10 glass-card"
+              className="relative w-full max-w-sm bg-white border border-rose-200 rounded-3xl p-6 shadow-2xl z-10 glass-card"
             >
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="p-3 rounded-full bg-rose-500/20 text-rose-400">
+                <div className="p-3 rounded-full bg-rose-100 text-rose-600">
                   <AlertTriangle className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg font-bold text-white">Delete Habit Goal?</h3>
-                <p className="text-xs text-slate-400">
-                  Are you sure you want to delete <strong className="text-white">"{deletingGoal.title}"</strong>? All past check-in history will be removed.
+                <h3 className="text-lg font-bold text-slate-900">Delete Habit Goal?</h3>
+                <p className="text-xs text-slate-600 font-medium">
+                  Are you sure you want to delete <strong className="text-slate-900">"{deletingGoal.title}"</strong>? All past check-in history will be removed.
                 </p>
 
                 <div className="flex items-center justify-center gap-3 w-full mt-4">
                   <button
                     onClick={() => setDeletingGoal(null)}
-                    className="w-1/2 py-2.5 rounded-2xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition-colors"
+                    className="w-1/2 py-2.5 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={confirmDelete}
-                    className="w-1/2 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg transition-colors"
+                    className="w-1/2 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-lg transition-colors"
                   >
                     Delete Goal
                   </button>

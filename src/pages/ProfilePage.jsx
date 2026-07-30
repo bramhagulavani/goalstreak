@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { User, Calendar, Award, LogOut, CheckCircle2, ShieldCheck, Edit3 } from 'lucide-react';
+import { User, Calendar, Award, LogOut, ShieldCheck, Edit3 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import MascotCustomizer from '../components/profile/MascotCustomizer';
 import GoalManagement from '../components/profile/GoalManagement';
@@ -39,42 +39,42 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen pb-16 pt-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto flex flex-col gap-8">
       {/* Header Info Card */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/90 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 p-0.5 shadow-xl">
-            <div className="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center">
-              <User className="w-8 h-8 text-purple-300" />
+          <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 p-0.5 shadow-md">
+            <div className="w-full h-full bg-white rounded-[22px] flex items-center justify-center">
+              <User className="w-8 h-8 text-purple-700" />
             </div>
           </div>
 
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-white">{profile?.display_name || 'Streak Crusher'}</h1>
+              <h1 className="text-2xl font-extrabold text-slate-900">{profile?.display_name || 'Streak Crusher'}</h1>
               {isDemoMode && (
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
                   Demo Session
                 </span>
               )}
             </div>
-            <span className="text-xs text-slate-400">{user?.email || 'sparky@goalstreak.app'}</span>
+            <span className="text-xs font-semibold text-slate-500">{user?.email || 'sparky@goalstreak.app'}</span>
           </div>
         </div>
 
         {/* User Stats Pills */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/80 border border-white/10">
-            <Calendar className="w-4 h-4 text-purple-400" />
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/80 border border-slate-200 shadow-xs">
+            <Calendar className="w-4 h-4 text-purple-600" />
             <div className="flex flex-col">
-              <span className="text-[10px] text-slate-400 uppercase">Joined</span>
-              <span className="text-xs font-bold text-white">{joinDate}</span>
+              <span className="text-[10px] text-slate-500 font-bold uppercase">Joined</span>
+              <span className="text-xs font-extrabold text-slate-900">{joinDate}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/80 border border-white/10">
-            <Award className="w-4 h-4 text-emerald-400" />
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/80 border border-slate-200 shadow-xs">
+            <Award className="w-4 h-4 text-emerald-600" />
             <div className="flex flex-col">
-              <span className="text-[10px] text-slate-400 uppercase">All-Time Check-ins</span>
-              <span className="text-xs font-bold text-emerald-300">{totalCheckinsCompleted}</span>
+              <span className="text-[10px] text-slate-500 font-bold uppercase">All-Time Check-ins</span>
+              <span className="text-xs font-extrabold text-emerald-700">{totalCheckinsCompleted}</span>
             </div>
           </div>
         </div>
@@ -82,19 +82,19 @@ export default function ProfilePage() {
 
       {/* Mascot Customizer Studio */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold text-white">Mascot Customizer Studio</h2>
+        <h2 className="text-lg font-extrabold text-slate-900">Mascot Customizer Studio</h2>
         <MascotCustomizer
           profile={profile}
           onUpdateProfile={async (updates) => {
             await updateProfile(updates);
-            triggerToast('Mascot style updated! 🎨');
+            triggerToast('Duo mascot style updated! 🎨');
           }}
         />
       </section>
 
       {/* Active Habits & Goal Management */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold text-white">Habit Management</h2>
+        <h2 className="text-lg font-extrabold text-slate-900">Habit Management</h2>
         <GoalManagement
           goals={goals}
           onUpdateGoal={async (id, updates) => {
@@ -110,11 +110,11 @@ export default function ProfilePage() {
 
       {/* Account Settings Form */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold text-white">Account Settings</h2>
-        <div className="glass-card rounded-3xl p-6 border border-white/10 shadow-xl flex flex-col gap-6">
+        <h2 className="text-lg font-extrabold text-slate-900">Account Settings</h2>
+        <div className="glass-card rounded-3xl p-6 border border-white/90 shadow-xl flex flex-col gap-6">
           <form onSubmit={handleSaveDisplayName} className="flex flex-col sm:flex-row items-end gap-4">
             <div className="w-full sm:flex-1">
-              <label className="block text-xs font-semibold uppercase text-slate-400 mb-2">
+              <label className="block text-xs font-bold uppercase text-slate-700 mb-2">
                 Display Name
               </label>
               <input
@@ -122,7 +122,7 @@ export default function ProfilePage() {
                 required
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full px-4 py-3 rounded-2xl glass-input text-white text-sm"
+                className="w-full px-4 py-3 rounded-2xl glass-input text-slate-900 text-sm font-medium"
               />
             </div>
             <motion.button
@@ -138,16 +138,16 @@ export default function ProfilePage() {
           </form>
 
           {/* Session & Sign Out */}
-          <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
-              <span className="text-xs text-slate-400">
+              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              <span className="text-xs font-semibold text-slate-600">
                 {isDemoMode ? 'Running in Demo Mode (Local Storage)' : 'Connected with Supabase Auth'}
               </span>
             </div>
             <button
               onClick={signOut}
-              className="px-4 py-2 rounded-2xl bg-rose-950/60 hover:bg-rose-900 border border-rose-500/30 text-rose-300 text-xs font-bold transition-all flex items-center gap-2"
+              className="px-4 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition-all flex items-center gap-2 shadow-xs"
             >
               <LogOut className="w-4 h-4" />
               <span>{isDemoMode ? 'Exit Demo' : 'Sign Out'}</span>

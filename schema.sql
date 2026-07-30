@@ -1,5 +1,5 @@
 -- ==========================================
--- GOALSTREAK SUPABASE DATABASE SCHEMA
+-- GOALSTREAK SUPABASE DATABASE SCHEMA (LIGHT THEME & DUAL MASCOT)
 -- ==========================================
 
 -- 1. Create Profiles Table
@@ -7,7 +7,11 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID REFERENCES auth.users(id) ON DELETE CASCADE PRIMARY KEY,
   display_name TEXT,
   mascot_color TEXT DEFAULT 'purple',
-  mascot_accessory TEXT DEFAULT 'none',
+  mascot_accessory TEXT DEFAULT 'crown',
+  mascot_c1_color TEXT DEFAULT 'purple',
+  mascot_c1_accessory TEXT DEFAULT 'crown',
+  mascot_c2_color TEXT DEFAULT 'pink',
+  mascot_c2_accessory TEXT DEFAULT 'shades',
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -30,8 +34,12 @@ CREATE POLICY "Users can update their own profile"
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO public.profiles (id, display_name)
-  VALUES (new.id, COALESCE(new.raw_user_meta_data->>'display_name', split_part(new.email, '@', 1)));
+  INSERT INTO public.profiles (id, display_name, mascot_c1_color, mascot_c1_accessory, mascot_c2_color, mascot_c2_accessory)
+  VALUES (
+    new.id,
+    COALESCE(new.raw_user_meta_data->>'display_name', split_part(new.email, '@', 1)),
+    'purple', 'crown', 'pink', 'shades'
+  );
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;

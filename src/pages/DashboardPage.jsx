@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Target, Flame, Sparkles, Filter } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Plus, Target, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import ProgressTracker from '../components/dashboard/ProgressTracker';
 import GoalCard from '../components/dashboard/GoalCard';
@@ -40,7 +40,6 @@ export default function DashboardPage() {
     return isNowCompleted;
   }
 
-  // Filter goals by category
   const filteredGoals = goals.filter(
     (g) => selectedCategory === 'All' || g.category === selectedCategory
   );
@@ -49,19 +48,19 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen pb-16 pt-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col gap-8">
-      {/* Hero Welcome Header with Mascot */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+      {/* Hero Welcome Header with Duo Mascot */}
+      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/90 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
         <div className="flex flex-col gap-2 text-center md:text-left z-10">
           <div className="flex items-center justify-center md:justify-start gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Daily Goal Companion</span>
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200 flex items-center gap-1.5 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span>Daily Goal Companions</span>
             </span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Welcome back, <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">{displayName}</span>! 👋
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Welcome back, <span className="bg-gradient-to-r from-purple-700 via-pink-600 to-amber-600 bg-clip-text text-transparent">{displayName}</span>! 👋
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-lg">
+          <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-lg">
             Track your daily habits, build unbroken streaks, and watch your monthly contribution grid glow!
           </p>
 
@@ -71,7 +70,7 @@ export default function DashboardPage() {
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsAddModalOpen(true)}
-              className="px-6 py-3.5 rounded-2xl glass-button text-white text-sm font-bold shadow-2xl flex items-center gap-2"
+              className="px-6 py-3.5 rounded-2xl glass-button text-white text-sm font-bold shadow-xl flex items-center gap-2"
             >
               <Plus className="w-5 h-5" />
               <span>+ Add Your Goal</span>
@@ -79,11 +78,13 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Mascot Header Avatar */}
+        {/* Duo Mascot Avatar Header */}
         <div className="shrink-0 z-10">
           <GoalMascot
-            color={profile?.mascot_color || 'purple'}
-            accessory={profile?.mascot_accessory || 'crown'}
+            c1Color={profile?.mascot_c1_color || 'purple'}
+            c1Accessory={profile?.mascot_c1_accessory || 'crown'}
+            c2Color={profile?.mascot_c2_color || 'pink'}
+            c2Accessory={profile?.mascot_c2_accessory || 'shades'}
             speechText="Let's crush today's goals!"
             size="md"
           />
@@ -100,12 +101,12 @@ export default function DashboardPage() {
       />
 
       {/* Main Goals Section Header & Category Filter */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-slate-200/80">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-purple-500/20 text-purple-400 border border-purple-500/30">
+          <div className="p-2.5 rounded-2xl bg-purple-100 text-purple-700 border border-purple-200">
             <Target className="w-5 h-5" />
           </div>
-          <h2 className="text-xl font-bold text-white tracking-tight">
+          <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
             Your Active Habits ({filteredGoals.length})
           </h2>
         </div>
@@ -116,10 +117,10 @@ export default function DashboardPage() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
                 selectedCategory === cat
-                  ? 'bg-purple-600 text-white shadow-lg'
-                  : 'bg-slate-900/60 border border-white/10 text-slate-400 hover:text-white'
+                  ? 'bg-purple-600 text-white shadow-md'
+                  : 'bg-white/80 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-white'
               }`}
             >
               {cat}
@@ -133,13 +134,13 @@ export default function DashboardPage() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="glass-card rounded-3xl p-12 text-center flex flex-col items-center gap-4 border border-white/10"
+          className="glass-card rounded-3xl p-12 text-center flex flex-col items-center gap-4 border border-white/90 shadow-sm"
         >
-          <div className="w-16 h-16 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+          <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center text-purple-700">
             <Target className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-white">No habits found in this category</h3>
-          <p className="text-xs text-slate-400 max-w-sm">
+          <h3 className="text-lg font-extrabold text-slate-900">No habits found in this category</h3>
+          <p className="text-xs text-slate-600 font-medium max-w-sm">
             Click the button below or select a suggested habit to start tracking your daily progress!
           </p>
           <button

@@ -41,7 +41,7 @@ export default function AddGoalModal({ isOpen, onClose, onAddGoal }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
+          className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
         />
 
         {/* Modal Window */}
@@ -50,19 +50,19 @@ export default function AddGoalModal({ isOpen, onClose, onAddGoal }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-          className="relative w-full max-w-md bg-slate-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl z-10 glass-card"
+          className="relative w-full max-w-md bg-white/95 border border-purple-100 rounded-3xl p-6 sm:p-8 shadow-2xl z-10 glass-card"
         >
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl bg-purple-500/20 text-purple-400">
+              <div className="p-2.5 rounded-2xl bg-purple-100 text-purple-700">
                 <Target className="w-6 h-6" />
               </div>
-              <h2 className="text-xl font-bold text-white">Create New Goal</h2>
+              <h2 className="text-xl font-bold text-slate-900">Create New Goal</h2>
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -71,7 +71,7 @@ export default function AddGoalModal({ isOpen, onClose, onAddGoal }) {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Title */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
                 Goal Title
               </label>
               <input
@@ -80,13 +80,13 @@ export default function AddGoalModal({ isOpen, onClose, onAddGoal }) {
                 placeholder="e.g., Read 15 pages of a book"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-4 py-3 rounded-2xl glass-input text-white placeholder-slate-500 text-sm"
+                className="w-full px-4 py-3 rounded-2xl glass-input text-slate-900 placeholder-slate-400 text-sm font-medium"
               />
             </div>
 
             {/* Category Selector */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
                 Category
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -97,10 +97,10 @@ export default function AddGoalModal({ isOpen, onClose, onAddGoal }) {
                       key={cat.name}
                       type="button"
                       onClick={() => setCategory(cat.name)}
-                      className={`flex items-center gap-2 p-2.5 rounded-2xl border text-xs font-semibold transition-all ${
+                      className={`flex items-center gap-2 p-2.5 rounded-2xl border text-xs font-bold transition-all ${
                         isSelected
-                          ? `bg-gradient-to-r ${cat.color} text-white border-transparent shadow-lg scale-105`
-                          : 'bg-slate-800/50 border-white/10 text-slate-400 hover:border-slate-600 hover:text-white'
+                          ? `bg-gradient-to-r ${cat.color} text-white border-transparent shadow-md scale-105`
+                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                       }`}
                     >
                       <span>{cat.emoji}</span>
@@ -113,17 +113,15 @@ export default function AddGoalModal({ isOpen, onClose, onAddGoal }) {
 
             {/* Target Date */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
                 Target / End Date (Optional)
               </label>
-              <div className="relative">
-                <input
-                  type="date"
-                  value={targetDate}
-                  onChange={(e) => setTargetDate(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl glass-input text-white text-sm"
-                />
-              </div>
+              <input
+                type="date"
+                value={targetDate}
+                onChange={(e) => setTargetDate(e.target.value)}
+                className="w-full px-4 py-3 rounded-2xl glass-input text-slate-900 text-sm font-medium"
+              />
             </div>
 
             {/* Submit Button */}

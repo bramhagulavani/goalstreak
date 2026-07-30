@@ -19,6 +19,10 @@ export const INITIAL_MOCK_USER = {
 export const INITIAL_MOCK_PROFILE = {
   id: 'demo-user-123',
   display_name: 'Alex Streak Master',
+  mascot_c1_color: 'purple',
+  mascot_c1_accessory: 'crown',
+  mascot_c2_color: 'pink',
+  mascot_c2_accessory: 'shades',
   mascot_color: 'purple',
   mascot_accessory: 'crown',
   created_at: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
@@ -59,7 +63,6 @@ export const INITIAL_MOCK_GOALS = [
   },
 ];
 
-// Generate checkins for the last 20 days with high completion rate
 export const INITIAL_MOCK_CHECKINS = (() => {
   const checkins = [];
   const goalIds = ['goal-1', 'goal-2', 'goal-3', 'goal-4'];
@@ -67,7 +70,6 @@ export const INITIAL_MOCK_CHECKINS = (() => {
   for (let daysAgo = 0; daysAgo < 25; daysAgo++) {
     const dateStr = getPastDateStr(daysAgo);
     goalIds.forEach((goalId, idx) => {
-      // Simulate realistic habits: high completion for water & reading
       const isCompleted = Math.random() > 0.15 || (daysAgo <= 5 && idx % 2 === 0);
       if (isCompleted) {
         checkins.push({

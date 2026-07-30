@@ -11,27 +11,26 @@ export default function GoalCard({ goal, checkins = [], onToggleCheckin, onDelet
   const todayStr = formatDate(new Date());
 
   const categoryBadges = {
-    Health: { bg: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', emoji: '🏋️‍♂️' },
-    Learning: { bg: 'bg-blue-500/20 text-blue-300 border-blue-500/30', emoji: '📚' },
-    Productivity: { bg: 'bg-purple-500/20 text-purple-300 border-purple-500/30', emoji: '⚡' },
-    Mindfulness: { bg: 'bg-amber-500/20 text-amber-300 border-amber-500/30', emoji: '🧘‍♀️' },
-    Custom: { bg: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30', emoji: '✨' },
+    Health: { bg: 'bg-emerald-100 text-emerald-900 border-emerald-300', emoji: '🏋️‍♂️' },
+    Learning: { bg: 'bg-blue-100 text-blue-900 border-blue-300', emoji: '📚' },
+    Productivity: { bg: 'bg-purple-100 text-purple-900 border-purple-300', emoji: '⚡' },
+    Mindfulness: { bg: 'bg-amber-100 text-amber-900 border-amber-300', emoji: '🧘‍♀️' },
+    Custom: { bg: 'bg-cyan-100 text-cyan-900 border-cyan-300', emoji: '✨' },
   };
 
   const badge = categoryBadges[goal.category] || categoryBadges.Custom;
 
   async function handleCellClick(day) {
-    if (day.isFuture) return; // Prevent future checkins
+    if (day.isFuture) return;
 
     const isNowCompleted = await onToggleCheckin(goal.id, day.dateStr);
 
-    // Trigger fireworks if completing today's checkin
     if (isNowCompleted && day.dateStr === todayStr) {
       confetti({
-        particleCount: 80,
+        particleCount: 85,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#A855F7', '#EC4899', '#38BDF8', '#10B981', '#FBBF24'],
+        colors: ['#9333EA', '#EC4899', '#38BDF8', '#10B981', '#FBBF24'],
       });
     }
   }
@@ -45,37 +44,37 @@ export default function GoalCard({ goal, checkins = [], onToggleCheckin, onDelet
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3 }}
-      className="glass-card glass-card-hover rounded-3xl p-5 sm:p-6 border border-white/10 flex flex-col gap-5 relative group"
+      className="glass-card glass-card-hover rounded-3xl p-5 sm:p-6 border border-white/90 flex flex-col gap-5 relative group shadow-sm"
     >
       {/* Header Row: Category Badge, Title, Streak & Delete Action */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border flex items-center gap-1.5 ${badge.bg}`}>
+            <span className={`px-2.5 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${badge.bg}`}>
               <span>{badge.emoji}</span>
               <span>{goal.category}</span>
             </span>
             {goal.target_date && (
-              <span className="text-[11px] text-slate-400 flex items-center gap-1">
+              <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
                 <Calendar className="w-3 h-3 text-slate-400" />
                 Target: {goal.target_date}
               </span>
             )}
           </div>
-          <h3 className="text-lg font-bold text-white tracking-tight">{goal.title}</h3>
+          <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">{goal.title}</h3>
         </div>
 
         {/* Streak & Delete */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-950/40 border border-amber-500/30">
-            <Flame className={`w-4 h-4 text-amber-400 ${streakCount > 0 ? 'animate-bounce-soft' : 'opacity-40'}`} />
-            <span className="text-xs font-bold text-amber-300">{streakCount} Streak</span>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-100/90 border border-amber-300 shadow-xs">
+            <Flame className={`w-4 h-4 text-amber-600 ${streakCount > 0 ? 'animate-bounce-soft' : 'opacity-40'}`} />
+            <span className="text-xs font-extrabold text-amber-900">{streakCount} Streak</span>
           </div>
 
           {onDeleteGoal && (
             <button
               onClick={() => onDeleteGoal(goal)}
-              className="opacity-0 group-hover:opacity-100 p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 transition-all"
+              className="opacity-0 group-hover:opacity-100 p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all"
               title="Delete goal"
             >
               <Trash2 className="w-4 h-4" />
@@ -85,12 +84,12 @@ export default function GoalCard({ goal, checkins = [], onToggleCheckin, onDelet
       </div>
 
       {/* Month View Contribution Grid */}
-      <div className="flex flex-col gap-2.5 pt-2 border-t border-white/5">
+      <div className="flex flex-col gap-2.5 pt-2 border-t border-slate-200/60">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-400 tracking-wider uppercase">
+          <span className="text-xs font-bold text-slate-600 tracking-wider uppercase">
             {currentMonthName} Check-in Matrix
           </span>
-          <span className="text-[11px] text-purple-300 font-medium">
+          <span className="text-[11px] text-purple-700 font-bold">
             {goalCheckins.filter((c) => c.completed).length} / {daysInMonth.length} days completed
           </span>
         </div>
@@ -112,11 +111,11 @@ export default function GoalCard({ goal, checkins = [], onToggleCheckin, onDelet
                 title={`${day.dateStr}${isToday ? ' (Today)' : ''}: ${isCompleted ? 'Completed' : 'Not completed'}`}
                 className={`relative aspect-square rounded-xl flex items-center justify-center text-[10px] font-bold transition-all ${
                   isCompleted
-                    ? 'bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 shadow-md shadow-emerald-500/20'
+                    ? 'bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-md shadow-emerald-500/20'
                     : isFuture
-                    ? 'bg-slate-900/40 border border-white/5 text-slate-700 cursor-not-allowed'
-                    : 'bg-slate-800/80 border border-white/10 text-slate-400 hover:border-purple-400/60 hover:text-white'
-                } ${isToday ? 'ring-2 ring-purple-400 ring-offset-2 ring-offset-slate-950 shadow-lg shadow-purple-500/40' : ''}`}
+                    ? 'bg-slate-100/50 border border-slate-200/50 text-slate-300 cursor-not-allowed'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-purple-400 hover:text-purple-900 shadow-xs'
+                } ${isToday ? 'ring-2 ring-purple-600 ring-offset-2 ring-offset-amber-50 shadow-md shadow-purple-500/30' : ''}`}
               >
                 {isCompleted ? (
                   <Check className="w-3.5 h-3.5 stroke-[3]" />

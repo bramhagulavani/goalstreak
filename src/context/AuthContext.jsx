@@ -15,11 +15,9 @@ export function AuthProvider({ children }) {
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // App goals & checkins state (works both with Supabase and in Demo mode)
   const [goals, setGoals] = useState([]);
   const [checkins, setCheckins] = useState([]);
 
-  // Initialize Auth state
   useEffect(() => {
     let mounted = true;
 
@@ -32,11 +30,9 @@ export function AuthProvider({ children }) {
             await fetchUserProfile(session.user.id);
             await fetchUserGoalsAndCheckins(session.user.id);
           } else {
-            // Default to demo session if Supabase has no active user
             loadDemoMode();
           }
 
-          // Listen for auth changes
           const { data: { subscription } } = supabase.auth.onAuthStateChange(
             async (_event, session) => {
               if (session?.user) {
@@ -59,7 +55,6 @@ export function AuthProvider({ children }) {
           if (mounted) setLoading(false);
         }
       } else {
-        // Supabase not configured -> direct Demo Mode
         loadDemoMode();
         if (mounted) setLoading(false);
       }
@@ -76,7 +71,6 @@ export function AuthProvider({ children }) {
     setIsDemoMode(true);
     setUser(INITIAL_MOCK_USER);
 
-    // Load persisted local storage or fallback to mock
     const savedProfile = localStorage.getItem('gs_demo_profile');
     setProfile(savedProfile ? JSON.parse(savedProfile) : INITIAL_MOCK_PROFILE);
 
@@ -87,7 +81,6 @@ export function AuthProvider({ children }) {
     setCheckins(savedCheckins ? JSON.parse(savedCheckins) : INITIAL_MOCK_CHECKINS);
   }
 
-  // Persist demo mode changes to local storage
   useEffect(() => {
     if (isDemoMode) {
       if (profile) localStorage.setItem('gs_demo_profile', JSON.stringify(profile));
@@ -96,7 +89,6 @@ export function AuthProvider({ children }) {
     }
   }, [isDemoMode, profile, goals, checkins]);
 
-  // Fetch profile from Supabase
   async function fetchUserProfile(userId) {
     if (!supabase) return;
     try {
@@ -106,21 +98,29 @@ export function AuthProvider({ children }) {
         .eq('id', userId)
         .single();
 
-      if (error && error.code !== 'PGRST116') {
-        console.error('Error fetching profile:', error);
-      }
       if (data) {
-        setProfile(data);
+        setProfile({
+          ...data,
+          mascot_c1_color: data.mascot_c1_color || data.mascot_color || 'purple',
+          mascot_c1_accessory: data.mascot_c1_accessory || data.mascot_accessory || 'crown',
+          mascot_c2_color: data.mascot_c2_color || 'pink',
+          mascot_c2_accessory: data.mascot_c2_accessory || 'shades',
+        });
       } else {
-        // Fallback default profile
-        setProfile({ id: userId, display_name: user?.email?.split('@')[0] || 'Goal Crusher', mascot_color: 'purple', mascot_accessory: 'crown' });
+        setProfile({
+          id: userId,
+          display_name: user?.email?.split('@')[0] || 'Goal Crusher',
+          mascot_c1_color: 'purple',
+          mascot_c1_accessory: 'crown',
+          mascot_c2_color: 'pink',
+          mascot_c2_accessory: 'shades',
+        });
       }
     } catch (e) {
       console.error(e);
     }
   }
 
-  // Fetch Goals & Checkins from Supabase
   async function fetchUserGoalsAndCheckins(userId) {
     if (!supabase) return;
     try {
@@ -134,13 +134,18 @@ export function AuthProvider({ children }) {
     }
   }
 
-  // Auth Functions
   async function signUp(email, password, displayName) {
     if (!isSupabaseConfigured || !supabase) {
-      // Demo signup
       const newUser = { id: `user-${Date.now()}`, email, user_metadata: { display_name: displayName } };
       setUser(newUser);
-      setProfile({ id: newUser.id, display_name: displayName, mascot_color: 'purple', mascot_accessory: 'crown' });
+      setProfile({
+        id: newUser.id,
+        display_name: displayName,
+        mascot_c1_color: 'purple',
+        mascot_c1_accessory: 'crown',
+        mascot_c2_color: 'pink',
+        mascot_c2_accessory: 'shades',
+      });
       setIsDemoMode(true);
       return { data: { user: newUser }, error: null };
     }
@@ -154,12 +159,13 @@ export function AuthProvider({ children }) {
     });
 
     if (data?.user && !error) {
-      // Insert profile record if trigger didn't catch it
       await supabase.from('profiles').upsert({
         id: data.user.id,
         display_name: displayName,
-        mascot_color: 'purple',
-        mascot_accessory: 'crown',
+        mascot_c1_color: 'purple',
+        mascot_c1_accessory: 'crown',
+        mascot_c2_color: 'pink',
+        mascot_c2_accessory: 'shades',
       });
     }
 
@@ -168,7 +174,6 @@ export function AuthProvider({ children }) {
 
   async function signIn(email, password) {
     if (!isSupabaseConfigured || !supabase) {
-      // Demo signin
       const newUser = { id: `user-${Date.now()}`, email, user_metadata: { display_name: email.split('@')[0] } };
       setUser(newUser);
       setIsDemoMode(true);
@@ -187,7 +192,6 @@ export function AuthProvider({ children }) {
     setIsDemoMode(false);
   }
 
-  // Profile Update
   async function updateProfile(updates) {
     const updated = { ...profile, ...updates };
     setProfile(updated);
@@ -200,7 +204,6 @@ export function AuthProvider({ children }) {
     }
   }
 
-  // Goal & Checkin Operations
   async function addGoal(newGoal) {
     const goalObj = {
       id: `goal-${Date.now()}`,
@@ -250,12 +253,10 @@ export function AuthProvider({ children }) {
     let isNowCompleted = false;
 
     if (existingIndex >= 0) {
-      // Toggle existing checkin
       const target = newCheckins[existingIndex];
       isNowCompleted = !target.completed;
       newCheckins[existingIndex] = { ...target, completed: isNowCompleted };
     } else {
-      // Create new completion
       isNowCompleted = true;
       newCheckins.push({
         id: `checkin-${Date.now()}`,

@@ -1,17 +1,21 @@
 # 🚀 GoalStreak — Playful Daily Goal Check-In Tracker
 
-GoalStreak is a daily goal check-in tracker featuring an original SVG companion mascot ("Sparky"), glassmorphism aesthetics, GitHub-style monthly check-in contribution matrices, Recharts streak analytics, and Supabase integration.
-
-![GoalStreak Preview](https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/www/public/og.png)
+GoalStreak is a daily goal check-in tracker featuring an original SVG humanized companion mascot duo ("Leo & Maya"), a warm pastel glassmorphism aesthetic, GitHub-style monthly check-in contribution matrices, Recharts streak analytics, and Supabase integration.
 
 ---
 
 ## ✨ Features
 
-- **Interactive Companion Mascot ("Sparky")**:
-  - Eyes dynamically track username typing inside the login input.
-  - Mascot covers its eyes when password field is focused and peeks when toggling password visibility.
-  - Fully customizable colors (Purple, Cyber Cyan, Pink, Emerald, Gold) and accessories (Crown, Shades, Party Hat, Sparkles).
+- **Warm Pastel Light Theme**:
+  - Soft cream, blush pink, light lavender, and mint gradients blending softly across the app.
+  - Light mode glassmorphism with high text contrast (`slate-900`) and vibrant accents.
+- **Interactive Companion Mascot Duo ("Leo & Maya")**:
+  - Two humanized chibi characters standing side-by-side.
+  - Eyes dynamically track username/email input cursor.
+  - Both characters cover eyes when password input is focused, and peek playfully when password visibility is toggled.
+  - Form error reactions (sympathetic/concerned expression + shake animation).
+  - Celebratory jump & confetti bursts on login success or habit check-ins.
+  - Per-character customization in the **Mascot Customizer Studio** (choose outfit colors & accessories independently for Leo and Maya).
 - **GitHub-Style Contribution Grid**:
   - Month view calendar grid for each habit goal.
   - Instant toggle with checkmark pop-in animation and confetti explosions on completion!
@@ -29,7 +33,7 @@ GoalStreak is a daily goal check-in tracker featuring an original SVG companion 
 ## 🛠️ Tech Stack
 
 - **Frontend**: React (Vite)
-- **Styling**: Tailwind CSS + Glassmorphism Design System
+- **Styling**: Tailwind CSS + Light Warm Pastel Glassmorphism Design System
 - **Animations**: Framer Motion + `canvas-confetti`
 - **Charts**: Recharts
 - **Backend & Auth**: Supabase (`@supabase/supabase-js`)
@@ -68,18 +72,6 @@ npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) in your browser!
-
----
-
-## 🌐 Deploying to Vercel
-
-1. Push your repository to GitHub / GitLab / Bitbucket.
-2. Import the repository into [Vercel](https://vercel.com).
-3. Framework Preset: **Vite**
-4. Add Environment Variables in Vercel settings:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-5. Click **Deploy**!
 
 ---
 

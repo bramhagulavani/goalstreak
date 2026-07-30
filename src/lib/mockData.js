@@ -19,12 +19,9 @@ export const INITIAL_MOCK_USER = {
 export const INITIAL_MOCK_PROFILE = {
   id: 'demo-user-123',
   display_name: 'Alex Streak Master',
-  mascot_c1_color: 'purple',
-  mascot_c1_accessory: 'crown',
-  mascot_c2_color: 'pink',
-  mascot_c2_accessory: 'shades',
   mascot_color: 'purple',
-  mascot_accessory: 'crown',
+  mascot_hair_color: 'dark',
+  mascot_accessory: 'glasses',
   created_at: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
 };
 

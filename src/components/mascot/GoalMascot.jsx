@@ -2,371 +2,384 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 /**
- * GoalMascot Component: Humanized Cartoon Duo "Leo & Maya"
+ * GoalMascot Component: Handsome Modern Boy "Kai"
  * 
  * Props:
- * - isPasswordFocused: boolean (triggers both characters covering eyes)
- * - showPassword: boolean (causes both characters to peek / uncover happy)
- * - inputLength: number (eye pupil tracking offset)
+ * - isEmailFocused: boolean (eyes look rightwards towards email field)
+ * - isPasswordFocused: boolean (eyelids close shut, hand scratches head)
+ * - showPassword: boolean (peeks with one eye open + raised eyebrow)
+ * - inputLength: number (pupil tracking offset)
  * - speechText: string (speech bubble message)
- * - hasError: boolean (concerned brow/head tilt)
- * - isSuccess: boolean (celebratory jump/high-five)
- * - c1Color: string (Leo outfit/theme color)
- * - c1Accessory: string (Leo accessory)
- * - c2Color: string (Maya outfit/theme color)
- * - c2Accessory: string (Maya accessory)
+ * - hasError: boolean (concerned/confused expression)
+ * - isSuccess: boolean (celebratory wink & thumbs up)
+ * - color: string ('purple' | 'cyan' | 'coral' | 'emerald' | 'amber')
+ * - hairColor: string ('dark' | 'brown' | 'blonde' | 'blue' | 'amber')
+ * - accessory: string ('glasses' | 'cap' | 'crown' | 'party' | 'sparkles' | 'none')
  * - size: 'sm' | 'md' | 'lg' | 'xl'
  */
 export default function GoalMascot({
+  isEmailFocused = false,
   isPasswordFocused = false,
   showPassword = false,
   inputLength = 0,
   speechText = "Hey there! Let's crush some goals today!",
   hasError = false,
   isSuccess = false,
-  c1Color = 'purple',
-  c1Accessory = 'crown',
-  c2Color = 'pink',
-  c2Accessory = 'shades',
+  color = 'purple',
+  hairColor = 'dark',
+  accessory = 'glasses',
   size = 'md',
   onClick,
 }) {
   const [pupilX, setPupilX] = useState(0);
+  const [showSpeech, setShowSpeech] = useState(true);
 
-  // Eye pupil offset mapping
+  // Auto-hide speech bubble after 4.5 seconds or on interaction
   useEffect(() => {
-    if (!isPasswordFocused) {
-      const offset = Math.min(Math.max((inputLength - 10) * 0.4, -6), 6);
-      setPupilX(offset);
-    }
-  }, [inputLength, isPasswordFocused]);
+    const timer = setTimeout(() => {
+      setShowSpeech(false);
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, []);
 
-  // Color mappings
-  const themeMap = {
-    purple: { primary: '#9333EA', secondary: '#C084FC', skin: '#FED7AA', hair: '#475569' },
-    cyan: { primary: '#0284C7', secondary: '#38BDF8', skin: '#FDE68A', hair: '#334155' },
-    emerald: { primary: '#059669', secondary: '#34D399', skin: '#FED7AA', hair: '#78350F' },
-    amber: { primary: '#D97706', secondary: '#FBBF24', skin: '#FEF08A', hair: '#1E293B' },
-    coral: { primary: '#E11D48', secondary: '#FB7185', skin: '#FED7AA', hair: '#581C87' },
-    pink: { primary: '#DB2777', secondary: '#F472B6', skin: '#FDE68A', hair: '#881337' },
-    mint: { primary: '#0D9488', secondary: '#2DD4BF', skin: '#FED7AA', hair: '#134E4A' },
-    peach: { primary: '#EA580C', secondary: '#FB923C', skin: '#FEF08A', hair: '#451A03' },
+  useEffect(() => {
+    if (isEmailFocused || isPasswordFocused) {
+      setShowSpeech(false);
+    }
+  }, [isEmailFocused, isPasswordFocused]);
+
+  // Pupil calculation: if email focused, look rightwards towards form field (+8px)
+  useEffect(() => {
+    if (isEmailFocused) {
+      const tracking = Math.min(Math.max((inputLength - 10) * 0.3, 0), 5);
+      setPupilX(7 + tracking); // Looking rightwards towards the input card
+    } else if (!isPasswordFocused) {
+      setPupilX(0);
+    }
+  }, [inputLength, isEmailFocused, isPasswordFocused]);
+
+  // Palette definitions
+  const outfitThemes = {
+    purple: { main: '#9333EA', alt: '#C084FC', glow: 'rgba(147, 51, 234, 0.25)' },
+    cyan: { main: '#0284C7', alt: '#38BDF8', glow: 'rgba(2, 132, 199, 0.25)' },
+    coral: { main: '#E11D48', alt: '#FB7185', glow: 'rgba(225, 29, 72, 0.25)' },
+    emerald: { main: '#059669', alt: '#34D399', glow: 'rgba(5, 150, 105, 0.25)' },
+    amber: { main: '#D97706', alt: '#FBBF24', glow: 'rgba(217, 119, 6, 0.25)' },
   };
 
-  const t1 = themeMap[c1Color] || themeMap.purple;
-  const t2 = themeMap[c2Color] || themeMap.pink;
+  const hairThemes = {
+    dark: '#1E293B',
+    brown: '#582C12',
+    blonde: '#D97706',
+    blue: '#2563EB',
+    amber: '#B45309',
+  };
+
+  const theme = outfitThemes[color] || outfitThemes.purple;
+  const hair = hairThemes[hairColor] || hairThemes.dark;
+  const skin = '#FDE68A'; // Warm natural skin tone
 
   const sizeMap = {
-    sm: 'w-36 h-28',
-    md: 'w-60 h-44',
-    lg: 'w-72 h-56',
-    xl: 'w-88 h-64',
+    sm: 'w-28 h-36',
+    md: 'w-44 h-56',
+    lg: 'w-56 h-72',
+    xl: 'w-64 h-80',
   };
 
   return (
     <div className="relative flex flex-col items-center justify-center select-none">
-      {/* Speech Bubble */}
-      {speechText && (
-        <motion.div
-          initial={{ opacity: 0, y: 10, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.9 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="absolute -top-12 sm:-top-14 z-20 px-4 py-2 bg-white/95 backdrop-blur-md text-slate-800 text-xs sm:text-sm font-bold rounded-2xl border border-purple-200 shadow-xl max-w-[240px] text-center"
-        >
-          {speechText}
-          {/* Arrow Pointer */}
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white/95" />
-        </motion.div>
-      )}
+      {/* Speech Bubble with Auto-fade */}
+      <AnimatePresence>
+        {speechText && showSpeech && (
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.9 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            className="absolute -top-14 z-20 px-4 py-2 bg-white/95 backdrop-blur-md text-slate-900 text-xs sm:text-sm font-extrabold rounded-2xl border border-purple-200 shadow-xl max-w-[240px] text-center"
+          >
+            {speechText}
+            {/* Arrow Pointer */}
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white/95" />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* SVG Cartoon Duo Container */}
+      {/* SVG Mascot Character: "Kai" */}
       <motion.div
         animate={
           isSuccess
-            ? { y: [0, -16, 0] }
+            ? { y: [0, -18, 0], rotate: [0, -3, 3, 0] }
             : hasError
-            ? { x: [-4, 4, -4, 4, 0] }
-            : { y: [0, -5, 0] }
+            ? { x: [-5, 5, -5, 5, 0] }
+            : { y: [0, -4, 0] }
         }
         transition={
           isSuccess
-            ? { repeat: Infinity, duration: 0.6 }
+            ? { repeat: Infinity, duration: 0.5 }
             : hasError
             ? { duration: 0.4 }
-            : { repeat: Infinity, duration: 4, ease: 'easeInOut' }
+            : { repeat: Infinity, duration: 4.5, ease: 'easeInOut' }
         }
         className={`relative ${sizeMap[size] || sizeMap.md} cursor-pointer drop-shadow-xl`}
         onClick={onClick}
       >
-        <svg viewBox="0 0 320 200" className="w-full h-full">
+        <svg viewBox="0 0 200 240" className="w-full h-full">
           <defs>
-            {/* Soft Shadow Filter */}
-            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#94A3B8" floodOpacity="0.3" />
+            <filter id="kaiGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor={theme.glow} />
             </filter>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={theme.main} />
+              <stop offset="100%" stopColor={theme.alt} />
+            </linearGradient>
           </defs>
 
+          {/* Shadow Base */}
+          <ellipse cx="100" cy="225" rx="55" ry="10" fill="#CBD5E1" opacity="0.6" />
+
           {/* ============================================================ */}
-          {/* CHARACTER 1: LEO (Left) */}
+          {/* BODY & CASUAL HOODIE OUTFIT */}
           {/* ============================================================ */}
-          <g transform="translate(40, 30)">
-            {/* Leo Shadow */}
-            <ellipse cx="60" cy="155" rx="40" ry="10" fill="#CBD5E1" opacity="0.5" />
-
-            {/* Leo Body / Outfit */}
-            <path d="M 30 110 Q 60 100 90 110 L 95 155 Q 60 160 25 155 Z" fill={t1.primary} />
-            <path d="M 48 110 L 60 130 L 72 110 Z" fill="#FFFFFF" /> {/* Shirt Collar */}
-
-            {/* Leo Head */}
-            <rect x="30" y="45" width="60" height="65" rx="28" fill={t1.skin} stroke="#475569" strokeWidth="2.5" />
-
-            {/* Leo Hair (Short Chibi Cut) */}
+          <g>
+            {/* Shoulders / Torso */}
             <path
-              d="M 28 55 C 28 25, 92 25, 92 55 C 80 40, 70 50, 60 42 C 50 50, 40 40, 28 55 Z"
-              fill={t1.hair}
-            />
-
-            {/* Leo Cheeks */}
-            <circle cx="42" cy="85" r="5" fill="#F43F5E" opacity="0.4" />
-            <circle cx="78" cy="85" r="5" fill="#F43F5E" opacity="0.4" />
-
-            {/* Leo Brows */}
-            <motion.path
-              animate={{
-                d: hasError
-                  ? "M 40 68 Q 46 72 52 68" // Concerned brow
-                  : "M 40 65 Q 46 62 52 65",
-              }}
-              stroke="#1E293B"
+              d="M 40 160 Q 100 148 160 160 L 168 220 Q 100 228 32 220 Z"
+              fill="url(#bodyGrad)"
+              stroke="#334155"
               strokeWidth="2.5"
-              strokeLinecap="round"
-              fill="none"
             />
-            <motion.path
-              animate={{
-                d: hasError
-                  ? "M 68 68 Q 74 72 80 68" // Concerned brow
-                  : "M 68 65 Q 74 62 80 65",
-              }}
-              stroke="#1E293B"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              fill="none"
-            />
-
-            {/* Leo Eyes Group */}
-            <g>
-              {/* Left Eye */}
-              <ellipse cx="46" cy="74" rx="8" ry={isPasswordFocused && !showPassword ? "2" : "10"} fill="#1E293B" />
-              <motion.circle
-                animate={{ cx: 46 + pupilX }}
-                transition={{ type: 'spring', stiffness: 350 }}
-                cy="72"
-                r="3"
-                fill="#FFFFFF"
-              />
-
-              {/* Right Eye */}
-              <ellipse cx="74" cy="74" rx="8" ry={isPasswordFocused && !showPassword ? "2" : "10"} fill="#1E293B" />
-              <motion.circle
-                animate={{ cx: 74 + pupilX }}
-                transition={{ type: 'spring', stiffness: 350 }}
-                cy="72"
-                r="3"
-                fill="#FFFFFF"
-              />
-            </g>
-
-            {/* Leo Mouth */}
-            <path
-              d={
-                hasError
-                  ? "M 52 94 Q 60 88 68 94" // Sad/surprised
-                  : isPasswordFocused && showPassword
-                  ? "M 50 90 Q 60 102 70 90" // Happy open mouth
-                  : "M 52 90 Q 60 98 68 90" // Smile
-              }
-              fill={isPasswordFocused && showPassword ? "#F43F5E" : "none"}
-              stroke="#1E293B"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-
-            {/* Leo Hands / Covering Eyes */}
-            <motion.g
-              animate={{
-                y: isPasswordFocused ? (showPassword ? -8 : -18) : 0,
-              }}
-              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            >
-              {/* Left Hand */}
-              <circle
-                cx={isPasswordFocused ? 46 : 24}
-                cy={isPasswordFocused ? 76 : 125}
-                r="9"
-                fill={t1.skin}
-                stroke="#1E293B"
-                strokeWidth="2"
-              />
-              {/* Right Hand */}
-              <circle
-                cx={isPasswordFocused ? 74 : 96}
-                cy={isPasswordFocused ? 76 : 125}
-                r="9"
-                fill={t1.skin}
-                stroke="#1E293B"
-                strokeWidth="2"
-              />
-            </motion.g>
-
-            {/* Leo Accessory */}
-            {c1Accessory === 'crown' && (
-              <polygon points="40,25 48,10 60,20 72,10 80,25" fill="#FBBF24" stroke="#D97706" strokeWidth="2" />
-            )}
-            {c1Accessory === 'shades' && !isPasswordFocused && (
-              <path d="M 36 68 Q 60 62 84 68 L 80 80 Q 60 88 40 80 Z" fill="#0F172A" />
-            )}
-            {c1Accessory === 'party' && (
-              <polygon points="60,2 45,30 75,30" fill="#EC4899" />
-            )}
-            {c1Accessory === 'sparkles' && (
-              <path d="M 20,20 L 25,30 L 35,35 L 25,40 L 20,50 L 15,40 L 5,35 L 15,30 Z" fill="#FDE047" />
-            )}
+            {/* Hoodie Collar Strings */}
+            <path d="M 85 162 L 85 185" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+            <path d="M 115 162 L 115 185" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="85" cy="187" r="3" fill="#FFFFFF" />
+            <circle cx="115" cy="187" r="3" fill="#FFFFFF" />
+            {/* Inner T-shirt Neckline */}
+            <path d="M 75 160 Q 100 174 125 160" fill="none" stroke="#FFFFFF" strokeWidth="3" />
           </g>
 
-
           {/* ============================================================ */}
-          {/* CHARACTER 2: MAYA (Right) */}
+          {/* HEAD & NECK */}
           {/* ============================================================ */}
-          <g transform="translate(160, 30)">
-            {/* Maya Shadow */}
-            <ellipse cx="60" cy="155" rx="40" ry="10" fill="#CBD5E1" opacity="0.5" />
+          <g>
+            {/* Neck */}
+            <rect x="84" y="140" width="32" height="24" rx="8" fill={skin} stroke="#334155" strokeWidth="2.5" />
 
-            {/* Maya Body / Dress */}
-            <path d="M 30 110 Q 60 100 90 110 L 98 155 Q 60 162 22 155 Z" fill={t2.primary} />
-            <path d="M 45 110 L 60 125 L 75 110 Z" fill={t2.secondary} /> {/* Dress Trim */}
-
-            {/* Maya Hair Space Buns */}
-            <circle cx="28" cy="40" r="14" fill={t2.hair} />
-            <circle cx="92" cy="40" r="14" fill={t2.hair} />
-
-            {/* Maya Head */}
-            <rect x="30" y="45" width="60" height="65" rx="28" fill={t2.skin} stroke="#475569" strokeWidth="2.5" />
-
-            {/* Maya Bangs */}
+            {/* Head Contour (Handsome Jawline) */}
             <path
-              d="M 30 55 Q 60 70 90 55 Q 75 42 60 48 Q 45 42 30 55 Z"
-              fill={t2.hair}
+              d="M 50 75 Q 50 140 100 145 Q 150 140 150 75 Q 150 35 100 35 Q 50 35 50 75 Z"
+              fill={skin}
+              stroke="#334155"
+              strokeWidth="2.5"
             />
 
-            {/* Maya Cheeks */}
-            <circle cx="42" cy="85" r="6" fill="#FB7185" opacity="0.5" />
-            <circle cx="78" cy="85" r="6" fill="#FB7185" opacity="0.5" />
+            {/* Ears */}
+            <ellipse cx="48" cy="92" rx="7" ry="11" fill={skin} stroke="#334155" strokeWidth="2" />
+            <ellipse cx="152" cy="92" rx="7" ry="11" fill={skin} stroke="#334155" strokeWidth="2" />
 
-            {/* Maya Brows */}
+            {/* Cheeks Warm Blush */}
+            <circle cx="68" cy="106" r="8" fill="#F43F5E" opacity="0.3" />
+            <circle cx="132" cy="106" r="8" fill="#F43F5E" opacity="0.3" />
+
+            {/* Nose (Subtle Modern Contour) */}
+            <path d="M 98 94 Q 102 98 100 102" fill="none" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+          </g>
+
+          {/* ============================================================ */}
+          {/* EYEBROWS */}
+          {/* ============================================================ */}
+          <g>
+            {/* Left Eyebrow */}
             <motion.path
               animate={{
                 d: hasError
-                  ? "M 40 68 Q 46 72 52 68"
-                  : "M 40 64 Q 46 61 52 64",
+                  ? "M 66 74 Q 75 80 84 74" // Concerned slope
+                  : showPassword
+                  ? "M 66 66 Q 75 62 84 66" // Raised eyebrow when peeking!
+                  : "M 66 70 Q 75 66 84 70",
               }}
-              stroke="#1E293B"
-              strokeWidth="2.5"
+              stroke={hair}
+              strokeWidth="4"
               strokeLinecap="round"
               fill="none"
             />
+            {/* Right Eyebrow */}
             <motion.path
               animate={{
                 d: hasError
-                  ? "M 68 68 Q 74 72 80 68"
-                  : "M 68 64 Q 74 61 80 64",
+                  ? "M 116 74 Q 125 80 134 74"
+                  : "M 116 70 Q 125 66 134 70",
               }}
-              stroke="#1E293B"
-              strokeWidth="2.5"
+              stroke={hair}
+              strokeWidth="4"
               strokeLinecap="round"
               fill="none"
             />
+          </g>
 
-            {/* Maya Eyes Group */}
-            <g>
-              {/* Left Eye */}
-              <ellipse cx="46" cy="74" rx="8" ry={isPasswordFocused && !showPassword ? "2" : "10"} fill="#1E293B" />
-              <motion.circle
-                animate={{ cx: 46 + pupilX }}
-                transition={{ type: 'spring', stiffness: 350 }}
-                cy="72"
-                r="3"
-                fill="#FFFFFF"
-              />
+          {/* ============================================================ */}
+          {/* EYES & EYELIDS (Driven by email/password focus states) */}
+          {/* ============================================================ */}
+          <g>
+            {/* Left Eye Sockets */}
+            <ellipse cx="75" cy="86" rx="11" ry="13" fill="#FFFFFF" stroke="#334155" strokeWidth="2" />
+            {/* Right Eye Socket */}
+            <ellipse cx="125" cy="86" rx="11" ry="13" fill="#FFFFFF" stroke="#334155" strokeWidth="2" />
 
-              {/* Right Eye */}
-              <ellipse cx="74" cy="74" rx="8" ry={isPasswordFocused && !showPassword ? "2" : "10"} fill="#1E293B" />
-              <motion.circle
-                animate={{ cx: 74 + pupilX }}
-                transition={{ type: 'spring', stiffness: 350 }}
-                cy="72"
-                r="3"
-                fill="#FFFFFF"
-              />
-            </g>
-
-            {/* Maya Mouth */}
-            <path
-              d={
-                hasError
-                  ? "M 52 94 Q 60 88 68 94"
-                  : isPasswordFocused && showPassword
-                  ? "M 50 90 Q 60 102 70 90"
-                  : "M 52 90 Q 60 98 68 90"
-              }
-              fill={isPasswordFocused && showPassword ? "#F43F5E" : "none"}
-              stroke="#1E293B"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-
-            {/* Maya Hands / Covering Eyes */}
-            <motion.g
-              animate={{
-                y: isPasswordFocused ? (showPassword ? -8 : -18) : 0,
-              }}
-              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            >
-              {/* Left Hand */}
-              <circle
-                cx={isPasswordFocused ? 46 : 24}
-                cy={isPasswordFocused ? 76 : 125}
-                r="8.5"
-                fill={t2.skin}
-                stroke="#1E293B"
-                strokeWidth="2"
-              />
-              {/* Right Hand */}
-              <circle
-                cx={isPasswordFocused ? 74 : 96}
-                cy={isPasswordFocused ? 76 : 125}
-                r="8.5"
-                fill={t2.skin}
-                stroke="#1E293B"
-                strokeWidth="2"
-              />
+            {/* Left Pupil */}
+            <motion.g animate={{ x: pupilX, y: isEmailFocused ? 2 : 0 }}>
+              <ellipse cx="75" cy="86" rx="6" ry="8" fill="#1E293B" />
+              <circle cx="77" cy="83" r="2.5" fill="#FFFFFF" />
             </motion.g>
 
-            {/* Maya Accessory */}
-            {c2Accessory === 'crown' && (
-              <polygon points="40,25 48,10 60,20 72,10 80,25" fill="#FBBF24" stroke="#D97706" strokeWidth="2" />
-            )}
-            {c2Accessory === 'shades' && !isPasswordFocused && (
-              <path d="M 36 68 Q 60 62 84 68 L 80 80 Q 60 88 40 80 Z" fill="#0F172A" />
-            )}
-            {c2Accessory === 'party' && (
-              <polygon points="60,2 45,30 75,30" fill="#38BDF8" />
-            )}
-            {c2Accessory === 'sparkles' && (
-              <path d="M 90,20 L 95,30 L 105,35 L 95,40 L 90,50 L 85,40 L 75,35 L 85,30 Z" fill="#FDE047" />
-            )}
+            {/* Right Pupil */}
+            <motion.g animate={{ x: pupilX, y: isEmailFocused ? 2 : 0 }}>
+              <ellipse cx="125" cy="86" rx="6" ry="8" fill="#1E293B" />
+              <circle cx="127" cy="83" r="2.5" fill="#FFFFFF" />
+            </motion.g>
+
+            {/* EYELIDS (Smooth closure on Password Focus / Peeking on Show Password) */}
+            {/* Left Eyelid */}
+            <motion.path
+              animate={{
+                d: isPasswordFocused && !showPassword
+                  ? "M 63 86 Q 75 96 87 86 Z" // Fully Closed Lid
+                  : isPasswordFocused && showPassword
+                  ? "M 63 80 Q 75 88 87 80 Z" // Peeking Half-Open Lid!
+                  : "M 63 73 Q 75 73 87 73 Z", // Open Lid
+              }}
+              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+              fill={skin}
+              stroke="#334155"
+              strokeWidth="2"
+            />
+
+            {/* Right Eyelid */}
+            <motion.path
+              animate={{
+                d: isPasswordFocused
+                  ? "M 113 86 Q 125 96 137 86 Z" // Closed Lid
+                  : "M 113 73 Q 125 73 137 73 Z", // Open Lid
+              }}
+              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+              fill={skin}
+              stroke="#334155"
+              strokeWidth="2"
+            />
           </g>
+
+          {/* ============================================================ */}
+          {/* MOUTH */}
+          {/* ============================================================ */}
+          <path
+            d={
+              hasError
+                ? "M 88 122 Q 100 114 112 122" // Concerned curve
+                : isSuccess
+                ? "M 85 115 Q 100 132 115 115 Z" // Big happy open smile
+                : isPasswordFocused && showPassword
+                ? "M 88 116 Q 100 128 112 116" // Playful smile
+                : "M 88 118 Q 100 125 112 118" // Friendly casual smile
+            }
+            fill={isSuccess ? "#F43F5E" : "none"}
+            stroke="#334155"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+
+          {/* ============================================================ */}
+          {/* STYLISH MODERN HAIR CUT */}
+          {/* ============================================================ */}
+          <g>
+            <path
+              d="M 46 72 C 42 32, 75 22, 100 22 C 130 22, 158 35, 154 75 C 146 55, 132 40, 110 42 C 90 44, 75 36, 46 72 Z"
+              fill={hair}
+              stroke="#1E293B"
+              strokeWidth="1.5"
+            />
+            {/* Front Swoop Lock */}
+            <path
+              d="M 75 42 Q 95 32 120 46 Q 100 48 85 55 Z"
+              fill={hair}
+              opacity="0.9"
+            />
+          </g>
+
+          {/* ============================================================ */}
+          {/* HAND / ARM GESTURE (Scratching head on Password focus) */}
+          {/* ============================================================ */}
+          <motion.g
+            animate={{
+              y: isPasswordFocused ? -65 : 0,
+              x: isPasswordFocused ? -30 : 0,
+              rotate: isPasswordFocused ? 35 : 0,
+            }}
+            transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+          >
+            {/* Right Arm */}
+            <path
+              d="M 160 170 Q 180 190 175 210"
+              fill="none"
+              stroke={theme.main}
+              strokeWidth="16"
+              strokeLinecap="round"
+            />
+            {/* Right Hand */}
+            <circle cx="175" cy="212" r="10" fill={skin} stroke="#334155" strokeWidth="2" />
+          </motion.g>
+
+          {/* Left Arm (Relaxed) */}
+          <g>
+            <path
+              d="M 40 170 Q 20 190 25 210"
+              fill="none"
+              stroke={theme.main}
+              strokeWidth="16"
+              strokeLinecap="round"
+            />
+            <circle cx="25" cy="212" r="10" fill={skin} stroke="#334155" strokeWidth="2" />
+          </g>
+
+          {/* ============================================================ */}
+          {/* ACCESSORIES */}
+          {/* ============================================================ */}
+          {accessory === 'glasses' && !isPasswordFocused && (
+            <g transform="translate(60, 72)">
+              <rect x="0" y="0" width="32" height="24" rx="6" fill="none" stroke="#0F172A" strokeWidth="3" />
+              <rect x="48" y="0" width="32" height="24" rx="6" fill="none" stroke="#0F172A" strokeWidth="3" />
+              <line x1="32" y1="10" x2="48" y2="10" stroke="#0F172A" strokeWidth="3" />
+            </g>
+          )}
+
+          {accessory === 'cap' && (
+            <g transform="translate(42, 10)">
+              <path d="M 10 32 C 10 10, 100 10, 100 32 Z" fill="#0284C7" />
+              <path d="M 0 32 Q 50 24 110 32 L 125 36 Q 50 36 0 32 Z" fill="#0369A1" />
+            </g>
+          )}
+
+          {accessory === 'crown' && (
+            <g transform="translate(68, 2)">
+              <polygon points="0,25 12,5 32,18 52,5 64,25" fill="#FBBF24" stroke="#D97706" strokeWidth="2" />
+              <circle cx="12" cy="5" r="3" fill="#EF4444" />
+              <circle cx="32" cy="18" r="3" fill="#3B82F6" />
+              <circle cx="52" cy="5" r="3" fill="#10B981" />
+            </g>
+          )}
+
+          {accessory === 'party' && (
+            <g transform="translate(75, -5)">
+              <polygon points="25,5 0,40 50,40" fill="#EC4899" />
+              <circle cx="25" cy="5" r="4" fill="#FDE047" />
+            </g>
+          )}
+
+          {accessory === 'sparkles' && (
+            <g>
+              <path d="M 25,35 L 30,45 L 40,50 L 30,55 L 25,65 L 20,55 L 10,50 L 20,45 Z" fill="#FDE047" />
+              <path d="M 165,45 L 170,52 L 178,55 L 170,58 L 165,65 L 160,58 L 152,55 L 160,52 Z" fill="#FDE047" />
+            </g>
+          )}
         </svg>
       </motion.div>
     </div>

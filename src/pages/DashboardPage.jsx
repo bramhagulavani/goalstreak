@@ -48,13 +48,13 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen pb-16 pt-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col gap-8">
-      {/* Hero Welcome Header with Duo Mascot */}
+      {/* Hero Welcome Header with Kai Mascot */}
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/90 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
         <div className="flex flex-col gap-2 text-center md:text-left z-10">
           <div className="flex items-center justify-center md:justify-start gap-2">
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200 flex items-center gap-1.5 shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>Daily Goal Companions</span>
+              <span>Daily Goal Companion</span>
             </span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -78,13 +78,12 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Duo Mascot Avatar Header */}
+        {/* Mascot Avatar Header */}
         <div className="shrink-0 z-10">
           <GoalMascot
-            c1Color={profile?.mascot_c1_color || 'purple'}
-            c1Accessory={profile?.mascot_c1_accessory || 'crown'}
-            c2Color={profile?.mascot_c2_color || 'pink'}
-            c2Accessory={profile?.mascot_c2_accessory || 'shades'}
+            color={profile?.mascot_color || 'purple'}
+            hairColor={profile?.mascot_hair_color || 'dark'}
+            accessory={profile?.mascot_accessory || 'glasses'}
             speechText="Let's crush today's goals!"
             size="md"
           />

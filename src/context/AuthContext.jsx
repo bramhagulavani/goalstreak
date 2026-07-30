@@ -101,19 +101,17 @@ export function AuthProvider({ children }) {
       if (data) {
         setProfile({
           ...data,
-          mascot_c1_color: data.mascot_c1_color || data.mascot_color || 'purple',
-          mascot_c1_accessory: data.mascot_c1_accessory || data.mascot_accessory || 'crown',
-          mascot_c2_color: data.mascot_c2_color || 'pink',
-          mascot_c2_accessory: data.mascot_c2_accessory || 'shades',
+          mascot_color: data.mascot_color || data.mascot_c1_color || 'purple',
+          mascot_hair_color: data.mascot_hair_color || 'dark',
+          mascot_accessory: data.mascot_accessory || data.mascot_c1_accessory || 'glasses',
         });
       } else {
         setProfile({
           id: userId,
           display_name: user?.email?.split('@')[0] || 'Goal Crusher',
-          mascot_c1_color: 'purple',
-          mascot_c1_accessory: 'crown',
-          mascot_c2_color: 'pink',
-          mascot_c2_accessory: 'shades',
+          mascot_color: 'purple',
+          mascot_hair_color: 'dark',
+          mascot_accessory: 'glasses',
         });
       }
     } catch (e) {
@@ -141,10 +139,9 @@ export function AuthProvider({ children }) {
       setProfile({
         id: newUser.id,
         display_name: displayName,
-        mascot_c1_color: 'purple',
-        mascot_c1_accessory: 'crown',
-        mascot_c2_color: 'pink',
-        mascot_c2_accessory: 'shades',
+        mascot_color: 'purple',
+        mascot_hair_color: 'dark',
+        mascot_accessory: 'glasses',
       });
       setIsDemoMode(true);
       return { data: { user: newUser }, error: null };
@@ -162,10 +159,9 @@ export function AuthProvider({ children }) {
       await supabase.from('profiles').upsert({
         id: data.user.id,
         display_name: displayName,
-        mascot_c1_color: 'purple',
-        mascot_c1_accessory: 'crown',
-        mascot_c2_color: 'pink',
-        mascot_c2_accessory: 'shades',
+        mascot_color: 'purple',
+        mascot_hair_color: 'dark',
+        mascot_accessory: 'glasses',
       });
     }
 

@@ -14,6 +14,7 @@ export default function AuthPage({ onLoginSuccess }) {
   const [displayName, setDisplayName] = useState('');
 
   const [showPassword, setShowPassword] = useState(false);
+  const [isEmailFocused, setIsEmailFocused] = useState(false);
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
   const [errorMessage, setErrorMessage] = useState('');
@@ -46,7 +47,6 @@ export default function AuthPage({ onLoginSuccess }) {
         if (error) throw error;
       }
 
-      // Celebratory mascot state + confetti burst
       setIsSuccessState(true);
       confetti({
         particleCount: 100,
@@ -85,13 +85,15 @@ export default function AuthPage({ onLoginSuccess }) {
   }
 
   const speechMessage = isSuccessState
-    ? "Woohoo! High five! 🎉"
+    ? "Awesome! Let's crush it! 🎉"
     : hasShakeError
-    ? "Oops! Let me help you fix that..."
+    ? "Oops! Let's check those details..."
     : isPasswordFocused
     ? showPassword
-      ? "We peeked! 🫣"
+      ? "I peeked! 🫣"
       : "No peeking at passwords! 🙈"
+    : isEmailFocused
+    ? "I'm watching your email! 👀"
     : isSignUp
     ? "Join GoalStreak today! 🎉"
     : "Hey there! Let's crush some goals today!";
@@ -103,19 +105,19 @@ export default function AuthPage({ onLoginSuccess }) {
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-300/35 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
 
       <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left Side Hero & Dual Mascot (5 Cols) */}
+        {/* Left Side Hero & Mascot Kai (5 Cols) */}
         <div className="lg:col-span-5 flex flex-col items-center text-center gap-4 py-4">
           <GoalMascot
+            isEmailFocused={isEmailFocused}
             isPasswordFocused={isPasswordFocused}
             showPassword={showPassword}
             inputLength={email.length}
             hasError={hasShakeError}
             isSuccess={isSuccessState}
             speechText={speechMessage}
-            c1Color={profile?.mascot_c1_color || 'purple'}
-            c1Accessory={profile?.mascot_c1_accessory || 'crown'}
-            c2Color={profile?.mascot_c2_color || 'pink'}
-            c2Accessory={profile?.mascot_c2_accessory || 'shades'}
+            color={profile?.mascot_color || 'purple'}
+            hairColor={profile?.mascot_hair_color || 'dark'}
+            accessory={profile?.mascot_accessory || 'glasses'}
             size="xl"
           />
 
@@ -225,6 +227,11 @@ export default function AuthPage({ onLoginSuccess }) {
                   required
                   placeholder="alex@goalstreak.app"
                   value={email}
+                  onFocus={() => {
+                    setIsEmailFocused(true);
+                    setIsPasswordFocused(false);
+                  }}
+                  onBlur={() => setIsEmailFocused(false)}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full pl-11 pr-4 py-3 rounded-2xl glass-input text-slate-900 text-sm font-medium"
                 />
@@ -243,7 +250,10 @@ export default function AuthPage({ onLoginSuccess }) {
                   required
                   placeholder="••••••••"
                   value={password}
-                  onFocus={() => setIsPasswordFocused(true)}
+                  onFocus={() => {
+                    setIsPasswordFocused(true);
+                    setIsEmailFocused(false);
+                  }}
                   onBlur={() => setIsPasswordFocused(false)}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-11 pr-11 py-3 rounded-2xl glass-input text-slate-900 text-sm font-medium"

@@ -8,6 +8,7 @@ import AddGoalModal from '../components/dashboard/AddGoalModal';
 import SuggestedGoals from '../components/dashboard/SuggestedGoals';
 import Toast from '../components/ui/Toast';
 import GoalMascot from '../components/mascot/GoalMascot';
+import { calculateStreak, calculateLongestStreak } from '../lib/streakUtils';
 
 export default function DashboardPage() {
   const { user, profile, goals, checkins, addGoal, toggleCheckin, deleteGoal } = useAuth();
@@ -15,6 +16,11 @@ export default function DashboardPage() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [toast, setToast] = useState(null);
+  const [isCheckedOffState, setIsCheckedOffState] = useState(false);
+
+  const currentStreak = calculateStreak(checkins);
+  const longestStreak = calculateLongestStreak(checkins);
+  const streakCount = Math.max(currentStreak, longestStreak);
 
   function triggerToast(message, type = 'success') {
     setToast({ message, type });
@@ -35,6 +41,8 @@ export default function DashboardPage() {
     const isNowCompleted = await toggleCheckin(goalId, dateStr);
     const targetGoal = goals.find((g) => g.id === goalId);
     if (isNowCompleted && targetGoal) {
+      setIsCheckedOffState(true);
+      setTimeout(() => setIsCheckedOffState(false), 2000);
       triggerToast(`Checked in for "${targetGoal.title}"! 💥`, 'success');
     }
     return isNowCompleted;
@@ -87,10 +95,14 @@ export default function DashboardPage() {
         {/* Mascot Avatar Header */}
         <div className="shrink-0 z-10">
           <GoalMascot
-            color={profile?.mascot_color || 'teal'}
-            hairColor={profile?.mascot_hair_color || 'dark'}
+            color={profile?.mascot_color || 'lavender'}
             accessory={profile?.mascot_accessory || 'none'}
-            speechText="Let's crush today's goals!"
+            faceAccessory={profile?.mascot_face_accessory || 'none'}
+            effect={profile?.mascot_effect || 'none'}
+            streakCount={streakCount}
+            isCheckedOff={isCheckedOffState}
+            isMilestone={streakCount >= 100}
+            speechText={isCheckedOffState ? "Yay! Amazing work! 🎉" : "Let's crush today's goals!"}
             size="md"
           />
         </div>

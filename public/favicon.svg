@@ -1,13 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="100%" height="100%">
   <defs>
-    <linearGradient id="favGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#EC4899" />
+    <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8FF" />
+      <stop offset="60%" stop-color="#D8B4FE" />
+      <stop offset="100%" stop-color="#C084FC" />
     </linearGradient>
   </defs>
-  <rect width="100" height="100" rx="28" fill="url(#favGrad)" />
-  <path d="M 50 18 C 72 18 84 35 84 60 C 84 85 70 92 50 92 C 30 92 16 85 16 60 C 16 35 28 18 50 18 Z" fill="#0F172A" />
-  <circle cx="38" cy="50" r="7" fill="#FFFFFF" />
-  <circle cx="62" cy="50" r="7" fill="#FFFFFF" />
-  <path d="M 42 66 Q 50 74 58 66" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" />
+  <rect width="400" height="450" rx="90" fill="#FAF5FF" />
+  <ellipse cx="200" cy="390" rx="65" ry="12" fill="#3B0764" opacity="0.12" />
+  <g>
+    <path d="M 125 100 C 110 70, 130 40, 145 65 C 155 80, 140 110, 125 100 Z" fill="url(#bodyGradient)" stroke="#3B0764" stroke-width="6" stroke-linejoin="round" />
+    <path d="M 275 100 C 290 70, 270 40, 255 65 C 245 80, 260 110, 275 100 Z" fill="url(#bodyGradient)" stroke="#3B0764" stroke-width="6" stroke-linejoin="round" />
+    <path d="M 200 110 C 270 110, 310 160, 310 230 C 310 310, 260 340, 200 340 C 140 340, 90 310, 90 230 C 90 160, 130 110, 200 110 Z" fill="url(#bodyGradient)" stroke="#3B0764" stroke-width="7" stroke-linecap="round" />
+    <path d="M 125 150 C 150 125, 230 125, 270 155" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.6" />
+    <circle cx="80" cy="245" r="16" fill="#E9D5FF" stroke="#3B0764" stroke-width="6" />
+    <circle cx="320" cy="245" r="16" fill="#E9D5FF" stroke="#3B0764" stroke-width="6" />
+    <ellipse cx="145" cy="235" rx="16" ry="10" fill="#FFB7B2" opacity="0.8" />
+    <ellipse cx="255" cy="235" rx="16" ry="10" fill="#FFB7B2" opacity="0.8" />
+    <g id="leftEye"><ellipse cx="165" cy="205" rx="16" ry="22" fill="#2E1A47" /><circle cx="160" cy="195" r="7" fill="#FFFFFF" /><circle cx="170" cy="215" r="3" fill="#FFFFFF" /></g>
+    <g id="rightEye"><ellipse cx="235" cy="205" rx="16" ry="22" fill="#2E1A47" /><circle cx="230" cy="195" r="7" fill="#FFFFFF" /><circle cx="240" cy="215" r="3" fill="#FFFFFF" /></g>
+    <path d="M 193 228 Q 200 236 207 228" fill="none" stroke="#2E1A47" stroke-width="5" stroke-linecap="round" />
+    <path id="streakFlame" d="M 200 85 C 190 65, 200 50, 205 45 C 210 55, 215 65, 200 85 Z" fill="#FFB7B2" stroke="#3B0764" stroke-width="4" />
+  </g>
 </svg>

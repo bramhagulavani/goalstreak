@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="kaiBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C084FC" />
+      <stop offset="100%" stop-color="#9333EA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Floor Shadow Base -->
+  <ellipse cx="100" cy="184" rx="46" ry="8" fill="#CBD5E1" opacity="0.4" />
+
+  <!-- Stub Feet -->
+  <g>
+    <ellipse cx="72" cy="172" rx="14" ry="9" fill="url(#kaiBodyGrad)" stroke="#7E22CE" stroke-width="1.5" />
+    <ellipse cx="128" cy="172" rx="14" ry="9" fill="url(#kaiBodyGrad)" stroke="#7E22CE" stroke-width="1.5" />
+  </g>
+
+  <!-- Torso / Base Body Shape -->
+  <path
+    d="M 44 95 C 32 120, 36 164, 100 174 C 164 164, 168 120, 156 95 C 148 108, 128 116, 100 116 C 72 116, 52 108, 44 95 Z"
+    fill="url(#kaiBodyGrad)"
+    stroke="#7E22CE"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Soft Belly Patch -->
+  <ellipse cx="100" cy="138" rx="36" ry="24" fill="#FAF5FF" opacity="0.85" />
+
+  <!-- Stub Hands (Resting at Sides) -->
+  <g id="left-hand">
+    <path
+      d="M 38 115 C 28 125 40 140 46 130 C 48 120 40 112 38 115 Z"
+      fill="url(#kaiBodyGrad)"
+      stroke="#7E22CE"
+      stroke-width="1.5"
+    />
+  </g>
+
+  <g id="right-hand">
+    <path
+      d="M 162 115 C 172 125 160 140 154 130 C 152 120 160 112 162 115 Z"
+      fill="url(#kaiBodyGrad)"
+      stroke="#7E22CE"
+      stroke-width="1.5"
+    />
+  </g>
+</svg>

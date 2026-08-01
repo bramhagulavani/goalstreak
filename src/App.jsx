@@ -12,10 +12,10 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
+      <div className="min-h-screen flex items-center justify-center bg-white text-slate-800">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-purple-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-sm font-semibold text-purple-300">Loading GoalStreak...</span>
+          <span className="text-sm font-semibold text-purple-700">Loading GoalStreak...</span>
         </div>
       </div>
     );
@@ -26,7 +26,7 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-purple-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-slate-800 selection:bg-purple-200 selection:text-purple-950">
       {/* Header Navbar */}
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 
@@ -58,7 +58,7 @@ function AppContent() {
       </main>
 
       {/* Subtle Footer */}
-      <footer className="py-6 border-t border-white/5 text-center text-xs text-slate-500">
+      <footer className="py-6 border-t border-slate-200/80 text-center text-xs text-slate-500">
         <p>GoalStreak — Built with React, Tailwind CSS, Framer Motion & Supabase</p>
       </footer>
     </div>
